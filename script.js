@@ -83,15 +83,6 @@ filterBtns.forEach(btn => {
     });
 });
 
-// ===== Skill Bar Animation =====
-function animateSkillBars() {
-    const skillFills = document.querySelectorAll('.skill-fill');
-    skillFills.forEach(fill => {
-        const width = fill.getAttribute('data-width');
-        fill.style.width = width + '%';
-    });
-}
-
 // ===== Scroll Reveal =====
 function setupReveal() {
     const revealElements = document.querySelectorAll(
@@ -110,23 +101,6 @@ function setupReveal() {
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     revealElements.forEach(el => observer.observe(el));
-}
-
-// ===== Skills Section Observer =====
-const skillsSection = document.getElementById('skills');
-let skillsAnimated = false;
-
-const skillsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting && !skillsAnimated) {
-            animateSkillBars();
-            skillsAnimated = true;
-        }
-    });
-}, { threshold: 0.3 });
-
-if (skillsSection) {
-    skillsObserver.observe(skillsSection);
 }
 
 // ===== Hero Section Observer =====
@@ -157,7 +131,7 @@ contactForm.addEventListener('submit', (e) => {
     const message = document.getElementById('message').value;
 
     // Construct mailto link
-    const mailtoLink = `mailto:d.teta@alustudent.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
+    const mailtoLink = `mailto:tetadianah17@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
     window.location.href = mailtoLink;
 
     // Reset form
