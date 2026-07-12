@@ -86,7 +86,7 @@ filterBtns.forEach(btn => {
 // ===== Scroll Reveal =====
 function setupReveal() {
     const revealElements = document.querySelectorAll(
-        '.about-card, .project-card, .skill-card, .contact-wrapper'
+        '.about-card, .project-card, .collab-card, .skill-card, .contact-wrapper'
     );
 
     revealElements.forEach(el => el.classList.add('reveal'));

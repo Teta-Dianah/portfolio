@@ -715,6 +715,60 @@ img {
     line-height: 1.5;
 }
 
+/* ===== Collaborations ===== */
+.collab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.collab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: var(--transition);
+}
+
+.collab-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.collab-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.collab-card p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.collab-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.collab-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: rgba(79, 110, 247, 0.08);
+    border-radius: var(--radius-full);
+    padding: 6px 14px;
+    transition: var(--transition);
+}
+
+.collab-links a:hover {
+    background: var(--primary);
+    color: white;
+}
+
 /* ===== Contact ===== */
 .contact {
     background: linear-gradient(180deg, #f1f5ff 0%, var(--bg) 100%);
