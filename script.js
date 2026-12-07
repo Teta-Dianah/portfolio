@@ -62,7 +62,7 @@ function animateCounters() {
 
 // ===== Project Filters =====
 const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+const projectRows = document.querySelectorAll('.project-row');
 
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -72,12 +72,12 @@ filterBtns.forEach(btn => {
 
         const filter = btn.getAttribute('data-filter');
 
-        projectCards.forEach(card => {
-            if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                card.classList.remove('hidden');
-                card.style.animation = 'fadeInUp 0.5s ease forwards';
+        projectRows.forEach(row => {
+            if (filter === 'all' || row.getAttribute('data-category') === filter) {
+                row.classList.remove('hidden');
+                row.style.animation = 'fadeInUp 0.5s ease forwards';
             } else {
-                card.classList.add('hidden');
+                row.classList.add('hidden');
             }
         });
     });
@@ -86,7 +86,7 @@ filterBtns.forEach(btn => {
 // ===== Scroll Reveal =====
 function setupReveal() {
     const revealElements = document.querySelectorAll(
-        '.about-card, .project-card, .collab-card, .skill-card, .contact-wrapper'
+        '.about-item, .project-row, .collab-card, .skills-row, .contact-wrapper'
     );
 
     revealElements.forEach(el => el.classList.add('reveal'));

@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -40,24 +40,17 @@
 
     <!-- Hero Section -->
     <section class="hero" id="hero">
-        <div class="hero-bg">
-            <div class="hero-blob blob-1"></div>
-            <div class="hero-blob blob-2"></div>
-            <div class="hero-blob blob-3"></div>
-        </div>
+        <div class="hero-bg"></div>
         <div class="hero-container">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Open to internships
-            </div>
+            <div class="hero-badge">// currently interning<span class="cursor">_</span></div>
             <h1 class="hero-title">
-                Hi, I'm <span class="gradient-text">Teta Dianah</span><br>
+                Hi, I'm <span class="accent-text">Teta Dianah</span><br>
                 Software Engineer
             </h1>
             <p class="hero-subtitle">
                 I'm a second-year Software Engineering student at the African Leadership University.
                 I build web and mobile apps with Python, JavaScript, TypeScript, and React Native
-                — most recently a movie discovery app and a cost-of-living comparison tool.
+                — most recently Spill, an anonymous peer-support app running on Firebase.
             </p>
             <div class="hero-actions">
                 <a href="#projects" class="btn btn-primary">
@@ -72,7 +65,7 @@
             </div>
             <div class="hero-stats">
                 <div class="stat">
-                    <span class="stat-number" data-count="20">0</span><span class="stat-plus">+</span>
+                    <span class="stat-number" data-count="30">0</span><span class="stat-plus">+</span>
                     <span class="stat-label">Repositories on GitHub</span>
                 </div>
                 <div class="stat-divider"></div>
@@ -99,46 +92,39 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Background</span>
-                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+                <h2 class="section-title">About <span class="accent-text">Me</span></h2>
             </div>
             <div class="about-grid">
-                <div class="about-card about-main">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    </div>
-                    <h3>Who I Am</h3>
+                <div class="about-intro">
                     <p>
                         I'm Teta Dianah, a second-year Software Engineering student at the African
-                        Leadership University. I most recently worked as a web developer at CHAM
-                        Business ltd, and before that completed a React Native development internship
-                        at SolvIT Africa, building cross-platform mobile apps from UI design to working
-                        features. Earlier on I went from writing my first shell scripts to full-stack
-                        web apps and an AirBnB clone with its own command interpreter and storage
-                        engine. I like taking an idea from a rough sketch to something people can
-                        actually use.
+                        Leadership University. I've worked as a web developer at CHAM Business ltd and
+                        completed a React Native development internship at SolvIT Africa, building
+                        cross-platform mobile apps from UI design to working features. Before that I went
+                        from writing my first shell scripts to full-stack web apps and an AirBnB clone
+                        with its own command interpreter and storage engine.
+                    </p>
+                    <p>
+                        I like taking an idea from a rough sketch to something people can actually use —
+                        most recently <strong>Spill</strong>, an anonymous peer-support app for young
+                        people in Rwanda, built with a full Firestore backend, a Jest test suite, and a
+                        staged deploy pipeline.
                     </p>
                 </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                    </div>
-                    <h3>How I Work</h3>
-                    <p>I learn by building. Most of what I know about APIs, state management, and databases came from shipping projects, breaking them, and fixing them.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    </div>
-                    <h3>Outside of Code</h3>
-                    <p>I read a lot, mostly tech and personal growth, and I enjoy meeting people from different fields and cultures. Kigali is a good place for both.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    </div>
-                    <h3>Right Now</h3>
-                    <p>Deepening my TypeScript and React Native skills, and looking for internship opportunities where I can contribute to a real product team.</p>
-                </div>
+                <ol class="about-list">
+                    <li class="about-item">
+                        <h3>How I Work</h3>
+                        <p>I learn by building. Most of what I know about APIs, state management, and databases came from shipping projects, breaking them, and fixing them.</p>
+                    </li>
+                    <li class="about-item">
+                        <h3>Outside of Code</h3>
+                        <p>I read a lot, mostly tech and personal growth, and I enjoy meeting people from different fields and cultures. Kigali is a good place for both.</p>
+                    </li>
+                    <li class="about-item">
+                        <h3>Right Now</h3>
+                        <p>Currently interning, and spending the rest of my time deepening my TypeScript and React Native skills on personal projects.</p>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -148,7 +134,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">My Work</span>
-                <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+                <h2 class="section-title">Featured <span class="accent-text">Projects</span></h2>
                 <p class="section-desc">A few things I've built recently. Each one is open source — the code is on GitHub.</p>
             </div>
             <div class="project-filters">
@@ -157,143 +143,71 @@
                 <button class="filter-btn" data-filter="javascript">JavaScript</button>
                 <button class="filter-btn" data-filter="typescript">TypeScript</button>
             </div>
-            <div class="projects-grid">
-                <!-- Project 1: AirBnB Clone -->
-                <div class="project-card" data-category="python">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/alu-AirBnB_clone" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+            <div class="projects-list">
+                <!-- Spill -->
+                <div class="project-row" data-category="javascript">
+                    <div class="project-lang"><span class="lang-dot"></span>JavaScript</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/spill" target="_blank" rel="noopener noreferrer">Spill ↗</a></h3>
+                        <p>An anonymous peer-support web app for young people aged 16–25 in Rwanda. Built on Firebase and Firestore, with locked-down security rules, a Jest test suite, and staged deploy and smoke-check scripts for dev and pilot environments.</p>
+                        <div class="project-tags">Firebase · Firestore · Jest · CI/CD</div>
                     </div>
-                    <div class="project-info">
-                        <h3>AirBnB Clone</h3>
-                        <p>A full-stack clone of the AirBnB platform with a custom command-line interpreter, data models, file storage engine, and RESTful API.</p>
-                        <div class="project-tags">
-                            <span class="tag">Python</span>
-                            <span class="tag">OOP</span>
-                            <span class="tag">REST API</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/spill" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
 
-                <!-- Project 2: Prime Stream (Movie Expo App) -->
-                <div class="project-card" data-category="typescript">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/><line x1="17" y1="17" x2="22" y2="17"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/movie_expo_app" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+                <!-- AirBnB Clone -->
+                <div class="project-row" data-category="python">
+                    <div class="project-lang"><span class="lang-dot"></span>Python</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/alu-AirBnB_clone" target="_blank" rel="noopener noreferrer">AirBnB Clone ↗</a></h3>
+                        <p>A full-stack clone of the AirBnB platform with a custom command-line interpreter, data models, a file storage engine, and a RESTful API.</p>
+                        <div class="project-tags">Python · OOP · REST API</div>
                     </div>
-                    <div class="project-info">
-                        <h3>Prime Stream</h3>
-                        <p>A movie discovery app built with React Native and Expo Router. Browse, search, and filter movies by genre using the TMDB API with Redux Toolkit for state management.</p>
-                        <div class="project-tags">
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">React Native</span>
-                            <span class="tag">Redux</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/alu-AirBnB_clone" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
 
-                <!-- Project 3: MoveMetric -->
-                <div class="project-card" data-category="javascript">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/movemetric" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+                <!-- Prime Stream -->
+                <div class="project-row" data-category="typescript">
+                    <div class="project-lang"><span class="lang-dot"></span>TypeScript</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/movie_expo_app" target="_blank" rel="noopener noreferrer">Prime Stream ↗</a></h3>
+                        <p>A movie discovery app built with React Native and Expo Router. Browse, search, and filter movies by genre using the TMDB API, with Redux Toolkit for state management.</p>
+                        <div class="project-tags">React Native · Expo Router · Redux</div>
                     </div>
-                    <div class="project-info">
-                        <h3>MoveMetric</h3>
-                        <p>Enter your salary, compare cities worldwide, and see exactly how far your money stretches. Built with Teleport, ExchangeRate, and REST Countries APIs.</p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">REST APIs</span>
-                            <span class="tag">Data Viz</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/movie_expo_app" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
 
-                <!-- Project 4: Tasks Dashboard (Next.js) -->
-                <div class="project-card" data-category="typescript">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/Tasks_next_web" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+                <!-- MoveMetric -->
+                <div class="project-row" data-category="javascript">
+                    <div class="project-lang"><span class="lang-dot"></span>JavaScript</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/movemetric" target="_blank" rel="noopener noreferrer">MoveMetric ↗</a></h3>
+                        <p>Enter your salary, compare cities worldwide, and see exactly how far your money stretches. Built on the Teleport, ExchangeRate, and REST Countries APIs.</p>
+                        <div class="project-tags">REST APIs · Data Viz</div>
                     </div>
-                    <div class="project-info">
-                        <h3>Tasks Dashboard</h3>
-                        <p>A task management dashboard built with Next.js and TypeScript featuring task creation, status tracking, and a clean modern interface.</p>
-                        <div class="project-tags">
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Next.js</span>
-                            <span class="tag">React</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/movemetric" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
 
-                <!-- Project 5: Student Finance Tracker -->
-                <div class="project-card" data-category="javascript">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/student_finance_tracker" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+                <!-- Tasks Dashboard -->
+                <div class="project-row" data-category="typescript">
+                    <div class="project-lang"><span class="lang-dot"></span>TypeScript</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/Tasks_next_web" target="_blank" rel="noopener noreferrer">Tasks Dashboard ↗</a></h3>
+                        <p>A task management dashboard built with Next.js, featuring task creation, status tracking, and a clean interface.</p>
+                        <div class="project-tags">Next.js · React</div>
                     </div>
-                    <div class="project-info">
-                        <h3>Student Finance Tracker</h3>
-                        <p>A web application for students to track income, expenses, and budgets with visual spending breakdowns and financial summaries.</p>
-                        <div class="project-tags">
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Web App</span>
-                            <span class="tag">Finance</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/Tasks_next_web" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
 
-                <!-- Project 6: Weather App -->
-                <div class="project-card" data-category="typescript">
-                    <div class="project-image">
-                        <div class="project-placeholder" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
-                        </div>
-                        <div class="project-overlay">
-                            <a href="https://github.com/Teta-Dianah/weather-expo-app" class="project-link" target="_blank" rel="noopener noreferrer">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                            </a>
-                        </div>
+                <!-- Weather App -->
+                <div class="project-row" data-category="typescript">
+                    <div class="project-lang"><span class="lang-dot"></span>TypeScript</div>
+                    <div class="project-body">
+                        <h3><a href="https://github.com/Teta-Dianah/weather-expo-app" target="_blank" rel="noopener noreferrer">Weather App ↗</a></h3>
+                        <p>A mobile weather app built with React Native and Expo, providing real-time forecasts and location-based weather data.</p>
+                        <div class="project-tags">React Native · Expo</div>
                     </div>
-                    <div class="project-info">
-                        <h3>Weather App</h3>
-                        <p>A mobile weather application built with React Native and Expo that provides real-time forecasts, location-based weather data, and clean UI.</p>
-                        <div class="project-tags">
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">React Native</span>
-                            <span class="tag">Expo</span>
-                        </div>
-                    </div>
+                    <a href="https://github.com/Teta-Dianah/weather-expo-app" target="_blank" rel="noopener noreferrer" class="project-link-out">View repo</a>
                 </div>
             </div>
             <div style="text-align: center; margin-top: 48px;">
@@ -310,7 +224,7 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">Team Work</span>
-                <h2 class="section-title">Collaborations & <span class="gradient-text">Open Source</span></h2>
+                <h2 class="section-title">Collaborations & <span class="accent-text">Open Source</span></h2>
                 <p class="section-desc">Group projects where I worked with other developers. Each link goes to my actual pull requests and commits.</p>
             </div>
             <div class="collab-grid">
@@ -350,50 +264,42 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-tag">My Toolkit</span>
-                <h2 class="section-title">Skills & <span class="gradient-text">Technologies</span></h2>
+                <h2 class="section-title">Skills & <span class="accent-text">Technologies</span></h2>
             </div>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #306998, #FFD43B);">
-                        <span>Py</span>
+            <div class="skills-panel">
+                <div class="skills-row">
+                    <span class="skills-label">Languages</span>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">TypeScript</span>
                     </div>
-                    <h3>Python</h3>
-                    <p class="skill-note">AirBnB clone, REST APIs, scripting</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #f0db4f, #e8d44d);">
-                        <span>JS</span>
+                <div class="skills-row">
+                    <span class="skills-label">Frameworks</span>
+                    <div class="skills-tags">
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">Next.js</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Expo</span>
                     </div>
-                    <h3>JavaScript</h3>
-                    <p class="skill-note">Web apps, API integrations, CLI tools</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #3178c6, #235a97);">
-                        <span>TS</span>
+                <div class="skills-row">
+                    <span class="skills-label">Backend</span>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Firebase</span>
+                        <span class="skill-tag">Firestore</span>
+                        <span class="skill-tag">REST APIs</span>
                     </div>
-                    <h3>TypeScript</h3>
-                    <p class="skill-note">Next.js and React Native projects</p>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #61dafb, #21a1f1);">
-                        <span>RN</span>
+                <div class="skills-row">
+                    <span class="skills-label">Tools</span>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Linux</span>
+                        <span class="skill-tag">Jest</span>
+                        <span class="skill-tag">CI/CD</span>
                     </div>
-                    <h3>React Native</h3>
-                    <p class="skill-note">Movie and weather apps with Expo</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #e44d26, #f16529);">
-                        <span>&#60;/&#62;</span>
-                    </div>
-                    <h3>HTML & CSS</h3>
-                    <p class="skill-note">Responsive layouts, this site included</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon" style="background: linear-gradient(135deg, #333, #555);">
-                        <span>$_</span>
-                    </div>
-                    <h3>Linux & Git</h3>
-                    <p class="skill-note">Shell scripting, version control, DevOps basics</p>
                 </div>
             </div>
         </div>
@@ -405,7 +311,7 @@
             <div class="contact-wrapper">
                 <div class="contact-info">
                     <span class="section-tag">Contact</span>
-                    <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+                    <h2 class="section-title">Get in <span class="accent-text">Touch</span></h2>
                     <p>I'm open to internships, collaborations, and conversations about interesting projects. The fastest way to reach me is by email — I usually reply within a day.</p>
                     <div class="contact-links">
                         <a href="mailto:tetadianah17@gmail.com" class="contact-link">
