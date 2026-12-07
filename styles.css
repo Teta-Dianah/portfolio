@@ -401,17 +401,16 @@ h1, h2, h3 {
 }
 
 /* ===== About ===== */
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 56px;
-    align-items: start;
+.about-intro {
+    max-width: 640px;
+    margin: 0 auto;
 }
 
 .about-intro p {
     color: var(--ink-soft);
     font-size: 1.05rem;
     line-height: 1.8;
+    text-align: left;
 }
 
 .about-intro p + p {
@@ -426,31 +425,32 @@ h1, h2, h3 {
 .about-list {
     list-style: none;
     counter-reset: about-counter;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
     border-top: 1px solid var(--line);
 }
 
 .about-item {
     counter-increment: about-counter;
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 18px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
 }
 
 .about-item::before {
     content: counter(about-counter, decimal-leading-zero);
+    display: block;
     font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent);
-    padding-top: 2px;
+    margin-bottom: 12px;
 }
 
 .about-item h3 {
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .about-item p {
@@ -911,9 +911,11 @@ h1, h2, h3 {
         font-size: 1.4rem;
     }
 
-    .about-grid {
+    .about-list {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 28px;
+        margin-top: 40px;
+        padding-top: 32px;
     }
 
     .project-row {
