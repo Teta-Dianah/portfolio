@@ -363,38 +363,6 @@ h1, h2, h3 {
     background: var(--line);
 }
 
-/* Hero Scroll */
-.hero-scroll {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1;
-}
-
-.scroll-indicator {
-    width: 22px;
-    height: 36px;
-    border: 2px solid var(--muted-light);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    padding-top: 7px;
-}
-
-.scroll-dot {
-    width: 4px;
-    height: 8px;
-    background: var(--accent);
-    border-radius: 4px;
-    animation: scrollBounce 2s ease-in-out infinite;
-}
-
-@keyframes scrollBounce {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(10px); opacity: 0.3; }
-}
-
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
