@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>
+        (function () {
+            var saved = localStorage.getItem('portfolio-theme');
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Teta Dianah, Software Engineering student at the African Leadership University building web and mobile applications with Python, JavaScript, TypeScript, and React Native.">
@@ -31,6 +38,9 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span id="themeToggleLabel">Dark</span>
+            </button>
             <div class="nav-actions">
                 <button class="cmdk-trigger" id="cmdkTrigger" aria-label="Open command palette" aria-haspopup="dialog">
                     <span>Quick nav</span>

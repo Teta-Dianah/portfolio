@@ -17,6 +17,26 @@
     --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+html[data-theme="dark"] {
+    --ink: #f3efe4;
+    --ink-soft: #cdc6b2;
+    --paper: #15140f;
+    --paper-card: #1c1a13;
+    --accent: #ff6b47;
+    --accent-dim: rgba(255, 107, 71, 0.12);
+    --line: #332f22;
+    --muted: #a39b84;
+    --muted-light: #6e6752;
+    color-scheme: dark;
+}
+
+body,
+.navbar,
+.btn,
+.cmdk-panel {
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
 /* ===== Reset & Base ===== */
 *, *::before, *::after {
     margin: 0;
@@ -169,6 +189,28 @@ h1, h2, h3 {
 
 .nav-links a:hover {
     color: var(--accent);
+}
+
+.nav-links a.active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.theme-toggle {
+    padding: 7px 14px;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    border-color: var(--ink);
+    color: var(--ink);
 }
 
 .nav-actions {
@@ -960,6 +1002,27 @@ h1, h2, h3 {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: rgba(250, 247, 239, 0.3);
+}
+
+html[data-theme="dark"] .footer {
+    color: rgba(21, 20, 15, 0.8);
+}
+
+html[data-theme="dark"] .footer-content {
+    border-bottom-color: rgba(21, 20, 15, 0.1);
+}
+
+html[data-theme="dark"] .footer-text {
+    color: rgba(21, 20, 15, 0.5);
+}
+
+html[data-theme="dark"] .footer-links a {
+    border-color: rgba(21, 20, 15, 0.15);
+    color: rgba(21, 20, 15, 0.6);
+}
+
+html[data-theme="dark"] .footer-bottom {
+    color: rgba(21, 20, 15, 0.3);
 }
 
 /* ===== Scroll Reveal ===== */

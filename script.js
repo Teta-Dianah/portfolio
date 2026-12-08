@@ -9,6 +9,53 @@ window.addEventListener('scroll', () => {
     }
 });
 
+// ===== Theme Toggle =====
+const themeToggle = document.getElementById('themeToggle');
+const themeToggleLabel = document.getElementById('themeToggleLabel');
+const THEME_KEY = 'portfolio-theme';
+
+function setThemeLabel(theme) {
+    if (themeToggleLabel) {
+        themeToggleLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    }
+}
+
+setThemeLabel(document.documentElement.getAttribute('data-theme') || 'light');
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem(THEME_KEY, next);
+        setThemeLabel(next);
+    });
+}
+
+// ===== Scrollspy Nav Highlight =====
+const spySectionIds = ['about', 'projects', 'skills', 'contact'];
+const spyNavLinks = {};
+
+spySectionIds.forEach(id => {
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) spyNavLinks[id] = link;
+});
+
+const spySections = spySectionIds
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
+
+const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            Object.values(spyNavLinks).forEach(link => link.classList.remove('active'));
+            const activeLink = spyNavLinks[entry.target.id];
+            if (activeLink) activeLink.classList.add('active');
+        }
+    });
+}, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+spySections.forEach(section => spyObserver.observe(section));
+
 // ===== Mobile Menu Toggle =====
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
