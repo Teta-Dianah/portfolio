@@ -170,6 +170,154 @@ if (heroSection) {
     heroObserver.observe(heroSection);
 }
 
+// ===== Scroll Progress Bar =====
+const scrollProgress = document.getElementById('scrollProgress');
+
+function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    scrollProgress.style.width = `${percent}%`;
+}
+
+window.addEventListener('scroll', updateScrollProgress);
+window.addEventListener('resize', updateScrollProgress);
+
+// ===== Command Palette =====
+const cmdkOverlay = document.getElementById('cmdkOverlay');
+const cmdkInput = document.getElementById('cmdkInput');
+const cmdkList = document.getElementById('cmdkList');
+const cmdkTrigger = document.getElementById('cmdkTrigger');
+let cmdkActiveIndex = 0;
+let cmdkFiltered = [];
+
+function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+
+function getCommands() {
+    const commands = [
+        { label: 'Go to About', hint: 'section', action: () => scrollToId('about') },
+        { label: 'Go to Projects', hint: 'section', action: () => scrollToId('projects') },
+        { label: 'Go to Collaborations', hint: 'section', action: () => scrollToId('collaborations') },
+        { label: 'Go to Skills', hint: 'section', action: () => scrollToId('skills') },
+        { label: 'Go to Contact', hint: 'section', action: () => scrollToId('contact') },
+    ];
+
+    const email = document.querySelector('.contact-links a[href^="mailto:"]');
+    const github = document.querySelector('.contact-links a[href*="github.com"]');
+    const linkedin = document.querySelector('.contact-links a[href*="linkedin.com"]');
+    const cv = document.querySelector('a[download]');
+
+    if (github) {
+        commands.push({ label: 'Open GitHub profile', hint: 'external', action: () => window.open(github.href, '_blank', 'noopener') });
+    }
+    if (linkedin) {
+        commands.push({ label: 'Open LinkedIn profile', hint: 'external', action: () => window.open(linkedin.href, '_blank', 'noopener') });
+    }
+    if (email) {
+        commands.push({ label: 'Send an email', hint: 'mailto', action: () => { window.location.href = email.href; } });
+    }
+    if (cv) {
+        commands.push({ label: 'Download CV', hint: 'pdf', action: () => cv.click() });
+    }
+
+    return commands;
+}
+
+function renderCmdkList() {
+    cmdkList.innerHTML = '';
+
+    if (cmdkFiltered.length === 0) {
+        cmdkList.innerHTML = '<li class="cmdk-empty">No matching command</li>';
+        return;
+    }
+
+    cmdkFiltered.forEach((cmd, index) => {
+        const li = document.createElement('li');
+        li.className = 'cmdk-item' + (index === cmdkActiveIndex ? ' active' : '');
+        li.innerHTML = `<span>${cmd.label}</span><span class="cmdk-item-hint">${cmd.hint}</span>`;
+        li.addEventListener('mouseenter', () => {
+            cmdkActiveIndex = index;
+            renderCmdkList();
+        });
+        li.addEventListener('click', () => runCommand(cmd));
+        cmdkList.appendChild(li);
+    });
+}
+
+function filterCommands(query) {
+    const all = getCommands();
+    const q = query.trim().toLowerCase();
+    cmdkFiltered = q ? all.filter(cmd => cmd.label.toLowerCase().includes(q)) : all;
+    cmdkActiveIndex = 0;
+    renderCmdkList();
+}
+
+function runCommand(cmd) {
+    closeCmdk();
+    cmd.action();
+}
+
+function openCmdk() {
+    cmdkOverlay.classList.add('active');
+    filterCommands('');
+    cmdkInput.value = '';
+    setTimeout(() => cmdkInput.focus(), 0);
+}
+
+function closeCmdk() {
+    cmdkOverlay.classList.remove('active');
+}
+
+if (cmdkTrigger) {
+    cmdkTrigger.addEventListener('click', openCmdk);
+}
+
+if (cmdkOverlay) {
+    cmdkOverlay.addEventListener('click', (e) => {
+        if (e.target === cmdkOverlay) closeCmdk();
+    });
+}
+
+if (cmdkInput) {
+    cmdkInput.addEventListener('input', (e) => filterCommands(e.target.value));
+
+    cmdkInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdkActiveIndex = Math.min(cmdkActiveIndex + 1, cmdkFiltered.length - 1);
+            renderCmdkList();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdkActiveIndex = Math.max(cmdkActiveIndex - 1, 0);
+            renderCmdkList();
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (cmdkFiltered[cmdkActiveIndex]) runCommand(cmdkFiltered[cmdkActiveIndex]);
+        } else if (e.key === 'Escape') {
+            closeCmdk();
+        }
+    });
+}
+
+document.addEventListener('keydown', (e) => {
+    const isMac = navigator.platform.toUpperCase().includes('MAC');
+    const modifierHeld = isMac ? e.metaKey : e.ctrlKey;
+
+    if (modifierHeld && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdkOverlay.classList.contains('active')) {
+            closeCmdk();
+        } else {
+            openCmdk();
+        }
+    } else if (e.key === 'Escape' && cmdkOverlay.classList.contains('active')) {
+        closeCmdk();
+    }
+});
+
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
 
@@ -191,6 +339,7 @@ contactForm.addEventListener('submit', (e) => {
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
     setupReveal();
+    updateScrollProgress();
 
     const heroName = document.querySelector('.hero-title .accent-text');
     if (heroName) {
