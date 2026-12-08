@@ -1,3 +1,8 @@
+// ===== Motion Preference =====
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 // ===== Navbar Scroll Effect =====
 const navbar = document.getElementById('navbar');
 
@@ -87,7 +92,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         e.preventDefault();
         const target = document.querySelector(anchor.getAttribute('href'));
         if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
+            target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         }
     });
 });
@@ -95,6 +100,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // ===== Text Scramble Effect =====
 function scrambleText(el) {
     const finalText = el.textContent;
+    if (prefersReducedMotion()) {
+        return;
+    }
     const chars = '!<>-_\\/[]{}=+*^?#';
     let iteration = 0;
 
@@ -147,6 +155,12 @@ function animateCounters() {
     const counters = document.querySelectorAll('.stat-number');
     counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-count'));
+
+        if (prefersReducedMotion()) {
+            counter.textContent = target;
+            return;
+        }
+
         const duration = 1500;
         const increment = target / (duration / 16);
         let current = 0;
@@ -245,11 +259,12 @@ const cmdkList = document.getElementById('cmdkList');
 const cmdkTrigger = document.getElementById('cmdkTrigger');
 let cmdkActiveIndex = 0;
 let cmdkFiltered = [];
+let cmdkLastFocused = null;
 
 function scrollToId(id) {
     const el = document.getElementById(id);
     if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     } else {
         window.location.href = `index.html#${id}`;
     }
@@ -320,6 +335,7 @@ function runCommand(cmd) {
 }
 
 function openCmdk() {
+    cmdkLastFocused = document.activeElement;
     cmdkOverlay.classList.add('active');
     filterCommands('');
     cmdkInput.value = '';
@@ -328,6 +344,9 @@ function openCmdk() {
 
 function closeCmdk() {
     cmdkOverlay.classList.remove('active');
+    if (cmdkLastFocused && typeof cmdkLastFocused.focus === 'function') {
+        cmdkLastFocused.focus();
+    }
 }
 
 if (cmdkTrigger) {
@@ -357,6 +376,9 @@ if (cmdkInput) {
             if (cmdkFiltered[cmdkActiveIndex]) runCommand(cmdkFiltered[cmdkActiveIndex]);
         } else if (e.key === 'Escape') {
             closeCmdk();
+        } else if (e.key === 'Tab') {
+            // The input is the only focusable element in the dialog, so trap focus on it.
+            e.preventDefault();
         }
     });
 }

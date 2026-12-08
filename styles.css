@@ -249,6 +249,25 @@ h1, h2, h3 {
     background: var(--ink);
 }
 
+/* ===== Skip Link ===== */
+.skip-link {
+    position: absolute;
+    top: -48px;
+    left: 12px;
+    z-index: 3000;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    transition: top var(--transition);
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
 /* ===== Scroll Progress Bar ===== */
 .scroll-progress {
     position: fixed;
@@ -1168,5 +1187,15 @@ html[data-theme="dark"] .footer-bottom {
 
     .skills-panel {
         padding: 8px 20px;
+    }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
     }
 }
