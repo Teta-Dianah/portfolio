@@ -20,6 +20,13 @@ function setThemeLabel(theme) {
     }
 }
 
+function setThemeColorMeta(theme) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#15140f' : '#faf7ef');
+    }
+}
+
 setThemeLabel(document.documentElement.getAttribute('data-theme') || 'light');
 
 if (themeToggle) {
@@ -28,6 +35,7 @@ if (themeToggle) {
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem(THEME_KEY, next);
         setThemeLabel(next);
+        setThemeColorMeta(next);
     });
 }
 
@@ -240,7 +248,11 @@ let cmdkFiltered = [];
 
 function scrollToId(id) {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+        window.location.href = `index.html#${id}`;
+    }
 }
 
 function getCommands() {
@@ -252,9 +264,9 @@ function getCommands() {
         { label: 'Go to Contact', hint: 'section', action: () => scrollToId('contact') },
     ];
 
-    const email = document.querySelector('.contact-links a[href^="mailto:"]');
-    const github = document.querySelector('.contact-links a[href*="github.com"]');
-    const linkedin = document.querySelector('.contact-links a[href*="linkedin.com"]');
+    const email = document.querySelector('a[href^="mailto:"]');
+    const github = document.querySelector('a[href*="github.com"]');
+    const linkedin = document.querySelector('a[href*="linkedin.com"]');
     const cv = document.querySelector('a[download]');
 
     if (github) {
@@ -368,20 +380,22 @@ document.addEventListener('keydown', (e) => {
 // ===== Contact Form =====
 const contactForm = document.getElementById('contactForm');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
 
-    // Construct mailto link
-    const mailtoLink = `mailto:tetadianah17@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
-    window.location.href = mailtoLink;
+        // Construct mailto link
+        const mailtoLink = `mailto:tetadianah17@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
+        window.location.href = mailtoLink;
 
-    // Reset form
-    contactForm.reset();
-});
+        // Reset form
+        contactForm.reset();
+    });
+}
 
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {

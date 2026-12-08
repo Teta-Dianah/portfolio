@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#faf7ef">
     <script>
         (function () {
             var saved = localStorage.getItem('portfolio-theme');
             var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#15140f' : '#faf7ef');
         })();
     </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Teta Dianah, Software Engineering student at the African Leadership University building web and mobile applications with Python, JavaScript, TypeScript, and React Native.">
     <meta name="author" content="Teta Dianah">
@@ -16,6 +19,13 @@
     <meta property="og:description" content="Software Engineering student at ALU building web and mobile applications with Python, JavaScript, TypeScript, and React Native.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://teta-dianah.github.io/portfolio/">
+    <meta property="og:image" content="https://teta-dianah.github.io/portfolio/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teta Dianah | Software Engineer">
+    <meta name="twitter:description" content="Software Engineering student at ALU building web and mobile applications with Python, JavaScript, TypeScript, and React Native.">
+    <meta name="twitter:image" content="https://teta-dianah.github.io/portfolio/og-image.png">
     <title>Teta Dianah | Software Engineer</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
