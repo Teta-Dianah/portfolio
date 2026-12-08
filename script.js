@@ -37,6 +37,56 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// ===== Text Scramble Effect =====
+function scrambleText(el) {
+    const finalText = el.textContent;
+    const chars = '!<>-_\\/[]{}=+*^?#';
+    let iteration = 0;
+
+    const interval = setInterval(() => {
+        el.textContent = finalText
+            .split('')
+            .map((char, index) => {
+                if (char === ' ') return ' ';
+                if (index < iteration) return finalText[index];
+                return chars[Math.floor(Math.random() * chars.length)];
+            })
+            .join('');
+
+        if (iteration >= finalText.length) {
+            clearInterval(interval);
+            el.textContent = finalText;
+        }
+        iteration += 1 / 3;
+    }, 30);
+}
+
+// ===== Live GitHub Stats =====
+function fetchGitHubStats() {
+    const repoStat = document.getElementById('stat-repos');
+    const langStat = document.getElementById('stat-langs');
+
+    const request = fetch('https://api.github.com/users/Teta-Dianah')
+        .then(res => res.ok ? res.json() : Promise.reject())
+        .then(user => {
+            if (repoStat && user.public_repos) {
+                repoStat.setAttribute('data-count', user.public_repos);
+            }
+            return fetch('https://api.github.com/users/Teta-Dianah/repos?per_page=100');
+        })
+        .then(res => res.ok ? res.json() : Promise.reject())
+        .then(repos => {
+            const languages = new Set(repos.map(repo => repo.language).filter(Boolean));
+            if (langStat && languages.size) {
+                langStat.setAttribute('data-count', languages.size);
+            }
+        })
+        .catch(() => {});
+
+    const timeout = new Promise(resolve => setTimeout(resolve, 2500));
+    return Promise.race([request, timeout]);
+}
+
 // ===== Counter Animation =====
 function animateCounters() {
     const counters = document.querySelectorAll('.stat-number');
@@ -110,8 +160,8 @@ let countersAnimated = false;
 const heroObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting && !countersAnimated) {
-            animateCounters();
             countersAnimated = true;
+            fetchGitHubStats().then(animateCounters);
         }
     });
 }, { threshold: 0.5 });
@@ -141,4 +191,9 @@ contactForm.addEventListener('submit', (e) => {
 // ===== Initialize =====
 document.addEventListener('DOMContentLoaded', () => {
     setupReveal();
+
+    const heroName = document.querySelector('.hero-title .accent-text');
+    if (heroName) {
+        scrambleText(heroName);
+    }
 });
